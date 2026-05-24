@@ -1,0 +1,14 @@
+{
+  "customers": [
+    { "id": "C001", "alias": "ลูกค้า #001", "age_group": "25-34", "gender": "F", "health_conditions": ["แพ้ฝุ่น", "ปวดหัวไมเกรน"], "total_orders": 5, "total_spent": 1945, "last_order": "2026-05-21", "preferred_payment": "promptpay", "preferred_categories": ["ยาแก้ปวด-ลดไข้", "วิตามินและแร่ธาตุ"] },
+    { "id": "C002", "alias": "ลูกค้า #002", "age_group": "35-44", "gender": "F", "health_conditions": ["คอเลสเตอรอลสูง"], "total_orders": 4, "total_spent": 4070, "last_order": "2026-05-20", "preferred_payment": "credit_card", "preferred_categories": ["วิตามินและแร่ธาตุ", "อาหารเสริมระบบทางเดินอาหาร"] },
+    { "id": "C003", "alias": "ลูกค้า #003", "age_group": "25-34", "gender": "M", "health_conditions": [], "total_orders": 4, "total_spent": 4160, "last_order": "2026-05-22", "preferred_payment": "credit_card", "preferred_categories": ["วิตามินและแร่ธาตุ", "ผลิตภัณฑ์ดูแลผิว"] },
+    { "id": "C004", "alias": "ลูกค้า #004", "age_group": "45-54", "gender": "F", "health_conditions": ["ปวดข้อ", "กระดูกพรุนระยะเริ่มต้น"], "total_orders": 3, "total_spent": 1365, "last_order": "2026-05-20", "preferred_payment": "promptpay", "preferred_categories": ["วิตามินและแร่ธาตุ", "เวชภัณฑ์"] },
+    { "id": "C005", "alias": "ลูกค้า #005", "age_group": "18-24", "gender": "M", "health_conditions": ["แพ้อากาศ"], "total_orders": 3, "total_spent": 1565, "last_order": "2026-05-21", "preferred_payment": "promptpay", "preferred_categories": ["ยาแก้แพ้", "ยาแก้ปวด-ลดไข้"] },
+    { "id": "C006", "alias": "ลูกค้า #006", "age_group": "35-44", "gender": "M", "health_conditions": ["กรดไหลย้อน"], "total_orders": 3, "total_spent": 1285, "last_order": "2026-05-19", "preferred_payment": "cod", "preferred_categories": ["ยาระบบทางเดินอาหาร", "ยาแก้ปวด-ลดไข้"] },
+    { "id": "C007", "alias": "ลูกค้า #007", "age_group": "25-34", "gender": "F", "health_conditions": ["ไข้หวัดบ่อย"], "total_orders": 3, "total_spent": 1550, "last_order": "2026-05-22", "preferred_payment": "promptpay", "preferred_categories": ["ยาแก้ปวด-ลดไข้", "อาหารเสริมระบบทางเดินอาหาร"] },
+    { "id": "C008", "alias": "ลูกค้า #008", "age_group": "18-24", "gender": "M", "health_conditions": [], "total_orders": 3, "total_spent": 1190, "last_order": "2026-05-19", "preferred_payment": "credit_card", "preferred_categories": ["อุปกรณ์การแพทย์", "ยาแก้แพ้"] },
+    { "id": "C009", "alias": "ลูกค้า #009", "age_group": "45-54", "gender": "F", "health_conditions": ["ความดันโลหิตสูง"], "total_orders": 2, "total_spent": 2690, "last_order": "2026-05-16", "preferred_payment": "credit_card", "preferred_categories": ["วิตามินและแร่ธาตุ", "ผลิตภัณฑ์ดูแลผิว"] },
+    { "id": "C010", "alias": "ลูกค้า #010", "age_group": "55+", "gender": "M", "health_conditions": ["เบาหวานชนิดที่ 2", "ท้องผูกเรื้อรัง"], "total_orders": 3, "total_spent": 1545, "last_order": "2026-05-22", "preferred_payment": "cod", "preferred_categories": ["อาหารเสริมระบบทางเดินอาหาร", "ยาระบบทางเดินอาหาร"] }
+  ]
+}

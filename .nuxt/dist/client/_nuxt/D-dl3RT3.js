@@ -1,0 +1,1 @@
+import{Y as s,W as a,q as r,t as u,s as o}from"./O6hX9ViT.js";function i(e){const t=e||a();return t?.ssrContext?.head||t?.runWithContext(()=>{if(r())return u(o)})}function x(e,t={}){const n=i(t.nuxt);if(n)return s(e,{head:n,...t})}export{x as u};

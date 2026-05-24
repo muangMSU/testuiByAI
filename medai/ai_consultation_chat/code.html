@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedBot AI - AI Consultation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#6cf8bb",
+                    "surface-container": "#e6eeff",
+                    "on-secondary-fixed": "#002113",
+                    "on-tertiary-container": "#b2bbc1",
+                    "secondary": "#006c49",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#bfc8ce",
+                    "on-surface": "#0d1c2e",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-high": "#dce9ff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d2e4ff",
+                    "surface-tint": "#2d6197",
+                    "surface-container-low": "#eff4ff",
+                    "primary": "#00355f",
+                    "on-tertiary-fixed-variant": "#3f484d",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed": "#dbe4ea",
+                    "on-primary-container": "#8ebdf9",
+                    "tertiary-container": "#424b50",
+                    "surface-dim": "#ccdbf3",
+                    "inverse-surface": "#233144",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-surface-variant": "#42474f",
+                    "primary-container": "#0f4c81",
+                    "on-secondary-container": "#00714d",
+                    "on-primary-fixed": "#001c37",
+                    "surface-variant": "#d5e3fc",
+                    "tertiary": "#2c3539",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#a0c9ff",
+                    "outline-variant": "#c2c7d1",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#141d21",
+                    "on-background": "#0d1c2e",
+                    "outline": "#727780",
+                    "primary-fixed-dim": "#a0c9ff",
+                    "surface-container-highest": "#d5e3fc",
+                    "on-primary-fixed-variant": "#07497d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "margin-desktop": "auto",
+                    "base": "8px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "max-width": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .shadow-medical { box-shadow: 0 4px 12px rgba(0, 53, 95, 0.08); }
+        .shadow-medical-hover { box-shadow: 0 12px 24px rgba(0, 53, 95, 0.12); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col lg:flex-row overflow-hidden">
+<!-- TopNavBar (Mobile) -->
+<header class="lg:hidden docked full-width top-0 bg-surface border-b border-outline-variant z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile py-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">MedBot AI</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant p-sm hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant p-sm hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A close up studio portrait of a young professional woman with a clean, modern aesthetic. The lighting is soft and flattering, creating a high-key, bright atmosphere consistent with a minimalist design system. The background is a crisp, pure white, emphasizing the subject's clear complexion and approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNFi6lAQuqYIkER8iIL4xlTgDoq4BkEPReHYphZ8BvMTLDcWT22s7J6Hh-0uwfaOpwuYb7aR3PUzLen-nm-9S0hi2plb0iB2bi0hDlnnBpE1vqsNQjSZWxmWSsjPCu1b8Idu05YPmQDW0iGpPMJAHPgCD-fybdY4Oc8ufunuR3JfvjahNbcpioqk0mQ2iEBDOMPvq5tY2gfk-a3irv8eGt-LSVn0Ee7ksZcGyzEf6IOal343rr6B8P4vDmI58QtLPNNIeL95R8KV4"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden lg:flex flex-col h-full p-md gap-md bg-surface-container-lowest border-r border-outline-variant docked left-0 w-64 shrink-0 z-40">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary font-bold text-[24px]">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">MedBot AI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Clinical Intelligence</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-full shadow-medical hover:shadow-medical-hover transition-all mb-md flex items-center justify-center gap-xs min-h-[48px]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            ปรึกษาครั้งใหม่
+        </button>
+<div class="flex flex-col gap-xs flex-1">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">แดชบอร์ด</span>
+</a>
+<!-- AI Consultation (Active) -->
+<a class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg px-sm py-base translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-md text-label-md font-bold">ปรึกษา AI</span>
+</a>
+<!-- Pharmacy (Inactive) -->
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="font-label-md text-label-md">ร้านยา</span>
+</a>
+<!-- Order History (Inactive) -->
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-label-md text-label-md">ประวัติการสั่งซื้อ</span>
+</a>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex items-center gap-sm">
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A close up studio portrait of a young professional woman with a clean, modern aesthetic. The lighting is soft and flattering, creating a high-key, bright atmosphere consistent with a minimalist design system. The background is a crisp, pure white, emphasizing the subject's clear complexion and approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_MO1Sxr0JkOvYBnLHmFhr9cXfUTojXT5Vzymb1Lz8MsJKifpESspqNchXCh_6zCXt9QfEkO8c0qvYjO_Pv_o0qrEpapknaQboNOHU1nEQAuM4Tl0dikpChnmWQvI2DhKK31Yr116ratlNPa2hSiPy1COEbZ-t8oOeK9dnOA0oPsO_nnRyijk1ZMPSSJEO5KJDI-oMgYGUK7qDq_EqCwIYD72kOrLigbOUfblMX1SJdqJdOJ4N3kjHMNsR6qsVWp1qMxTz3MIeJcE"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">เจน โด</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ข้อมูลผู้ป่วย</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-[calc(100vh-64px)] lg:h-screen relative max-w-max-width mx-margin-desktop w-full bg-background pb-[80px] lg:pb-0">
+<!-- Desktop Header Anchor -->
+<header class="hidden lg:flex justify-between items-center px-md py-md border-b border-outline-variant bg-surface shrink-0">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">การปรึกษา</h2>
+</div>
+<div class="flex gap-sm">
+<button class="text-on-surface-variant p-sm hover:bg-surface-container-low rounded-full transition-colors" title="Export Chat">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="text-on-surface-variant p-sm hover:bg-surface-container-low rounded-full transition-colors" title="End Consultation">
+<span class="material-symbols-outlined text-error">close</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-md lg:p-lg flex flex-col gap-md">
+<!-- Context Header -->
+<div class="text-center mb-md">
+<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-sm py-xs rounded-full border border-outline-variant">
+                    วันนี้, 10:42 น.
+                </span>
+</div>
+<!-- AI Greeting Message -->
+<div class="flex gap-sm max-w-[85%] md:max-w-[70%]">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant text-on-surface p-sm md:p-md rounded-2xl rounded-tl-sm shadow-medical flex flex-col gap-xs">
+<p class="font-body-md text-body-md">สวัสดีคุณเจน ผมคือ MedBot ผู้ช่วยอัจฉริยะด้านการรักษา วันนี้มีอะไรให้ผมช่วยดูแลคุณไหมครับ?</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-sm max-w-[85%] md:max-w-[70%] self-end flex-row-reverse">
+<img alt="Jane Doe" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-sm border border-outline-variant" data-alt="A close up studio portrait of a young professional woman with a clean, modern aesthetic. The lighting is soft and flattering, creating a high-key, bright atmosphere consistent with a minimalist design system. The background is a crisp, pure white, emphasizing the subject's clear complexion and approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLvmNVlgEo6JzMzXSgYAYkZx07C8Ep1xQxo3mh-nJobID4-ndmfV8-Vp36OgeXx4pidIVsKDBA-zaw6hVmvXm65TU9o8_I2O-s6wlcco1ozuefc8hu3qmyfL7ViI9_I08BScOnJOtCTivtP9dnukcxrKPT3NpjUCsUOryFi7fDvE1BTgEvhB_bZNwbEfeNZr1d9Uvi3bsgVoAQl2me5PIpFr8azPyq6GAUpzQDq863Z5FqrHpZmaxfIEg1fBBvUOBWAtgSzT6CUeE"/>
+<div class="bg-tertiary text-on-tertiary p-sm md:p-md rounded-2xl rounded-tr-sm shadow-md flex flex-col gap-xs">
+<p class="font-body-md text-body-md">ช่วงนี้ฉันมีน้ำมูกไหลและคันตาบ่อยมากเลยค่ะ ควรทำยังไงดี?</p>
+</div>
+</div>
+<!-- AI Typing Indicator (Simulated) -->
+<div class="flex gap-sm max-w-[85%] md:max-w-[70%] opacity-50 hidden" id="typing-indicator">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">smart_toy</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-sm rounded-2xl rounded-tl-sm flex items-center gap-1">
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-pulse"></div>
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-pulse delay-75"></div>
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-pulse delay-150"></div>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-sm max-w-[95%] md:max-w-[85%]">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 shadow-sm border border-primary-fixed">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex flex-col gap-sm w-full">
+<div class="bg-surface-container-low border border-primary-fixed text-primary p-sm md:p-md rounded-2xl rounded-tl-sm shadow-medical flex flex-col gap-xs relative">
+<p class="font-body-md text-body-md">จากอาการของคุณ ดูเหมือนว่าจะเป็นโรคภูมิแพ้อากาศครับ ผมแนะนำให้ทานยา Cetirizine 10mg เพื่อช่วยบรรเทาอาการน้ำมูกไหลและคันตาครับ</p>
+<span class="font-label-sm text-label-sm text-primary opacity-70 self-end mt-xs">ความแม่นยำของ AI: สูง</span>
+<!-- Accent Bar -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary rounded-t-2xl"></div>
+</div>
+<!-- Product Carousel (Bento-style card) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm shadow-sm overflow-x-auto snap-x flex gap-sm">
+<!-- Cetirizine Card -->
+<div class="min-w-[240px] md:min-w-[280px] bg-surface border-t-4 border-t-primary border-l border-r border-b border-outline-variant rounded-lg p-sm flex flex-col gap-sm relative snap-start shrink-0 hover:shadow-medical transition-shadow group cursor-pointer">
+<!-- Warning Badge -->
+<div class="absolute top-2 left-2 bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-sm z-10 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> อาจทำให้เกิดอาการง่วงซึม
+                            </div>
+<div class="h-32 bg-surface-variant rounded-md overflow-hidden relative flex items-center justify-center mt-6">
+<span class="material-symbols-outlined text-[48px] text-outline opacity-20">medication</span>
+<!-- Placeholder for actual medicine image -->
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-tint/10 to-transparent"></div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">เซทิริซีน ไฮโดรคลอไรด์</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10 มก. • 30 เม็ด</p>
+</div>
+<div class="flex justify-between items-end mt-auto pt-sm border-t border-outline-variant">
+<div class="font-headline-md text-headline-md text-primary font-bold">$12.99</div>
+<button class="bg-surface-container border border-primary text-primary font-label-sm text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1 min-h-[36px]">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span> เพิ่มลงตะกร้า
+                                </button>
+</div>
+</div>
+<!-- Loratadine Card (Alternative) -->
+<div class="min-w-[240px] md:min-w-[280px] bg-surface border border-outline-variant rounded-lg p-sm flex flex-col gap-sm relative snap-start shrink-0 hover:shadow-medical transition-shadow opacity-80 hover:opacity-100">
+<div class="h-32 bg-surface-variant rounded-md overflow-hidden relative flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-outline opacity-20">medication</span>
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-tint/5 to-transparent"></div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">ลอราทาดีน (ทางเลือกอื่น)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10 มก. • 30 เม็ด</p>
+</div>
+<div class="flex justify-between items-end mt-auto pt-sm border-t border-outline-variant">
+<div class="font-headline-md text-headline-md text-primary font-bold">$14.50</div>
+<button class="bg-surface text-primary border border-outline-variant font-label-sm text-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container transition-colors flex items-center gap-1 min-h-[36px]">
+<span class="material-symbols-outlined text-[16px]">info</span> รายละเอียด
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-sm md:p-md bg-surface border-t border-outline-variant shrink-0 z-10 mb-[60px] lg:mb-0">
+<div class="max-w-3xl mx-auto flex items-end gap-sm bg-surface-container-lowest border border-outline-variant rounded-2xl p-xs shadow-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors shrink-0">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 py-sm font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="อธิบายอาการของคุณหรือสอบถามคำถามทางการแพทย์..." rows="1"></textarea>
+<button class="p-sm bg-primary text-on-primary rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-colors shrink-0 shadow-sm flex items-center justify-center w-12 h-12 mb-xs mr-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<div class="text-center mt-xs">
+<span class="font-label-sm text-label-sm text-outline flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield_locked</span> MedBot AI อาจมีข้อผิดพลาดได้ โปรดตรวจสอบคำแนะนำทางการแพทย์ที่สำคัญเสมอ
+                 </span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-base bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl border-t border-outline-variant">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 active:bg-surface-container-high transition-colors rounded-lg p-1" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-sm text-label-sm mt-1">หน้าแรก</span>
+</a>
+<!-- AI Chat (Active) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold w-16 active:bg-surface-container-high transition-colors rounded-lg p-1 scale-95 opacity-90" href="#">
+<div class="bg-primary-container w-12 h-8 rounded-full flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[24px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">แชท AI</span>
+</a>
+<!-- Shop (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 active:bg-surface-container-high transition-colors rounded-lg p-1" href="#">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+<span class="font-label-sm text-label-sm mt-1">ร้านค้า</span>
+</a>
+<!-- Orders (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 active:bg-surface-container-high transition-colors rounded-lg p-1" href="#">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-label-sm text-label-sm mt-1">คำสั่งซื้อ</span>
+</a>
+</nav>
+<script>
+        // Simple script to auto-resize textarea
+        const tx = document.getElementsByTagName("textarea");
+        for (let i = 0; i < tx.length; i++) {
+            tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
+            tx[i].addEventListener("input", OnInput, false);
+        }
+
+        function OnInput() {
+            this.style.height = 0;
+            this.style.height = (this.scrollHeight) + "px";
+        }
+    </script>
+</body></html>

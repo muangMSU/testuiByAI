@@ -1,0 +1,486 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MedBot AI - Recommendations</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#6cf8bb",
+              "surface-container": "#e6eeff",
+              "on-secondary-fixed": "#002113",
+              "on-tertiary-container": "#b2bbc1",
+              secondary: "#006c49",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#bfc8ce",
+              "on-surface": "#0d1c2e",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container-high": "#dce9ff",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d2e4ff",
+              "surface-tint": "#2d6197",
+              "surface-container-low": "#eff4ff",
+              primary: "#00355f",
+              "on-tertiary-fixed-variant": "#3f484d",
+              error: "#ba1a1a",
+              "error-container": "#ffdad6",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-container-lowest": "#ffffff",
+              surface: "#f8f9ff",
+              "tertiary-fixed": "#dbe4ea",
+              "on-primary-container": "#8ebdf9",
+              "tertiary-container": "#424b50",
+              "surface-dim": "#ccdbf3",
+              "inverse-surface": "#233144",
+              "inverse-on-surface": "#eaf1ff",
+              background: "#f8f9ff",
+              "on-surface-variant": "#42474f",
+              "primary-container": "#0f4c81",
+              "on-secondary-container": "#00714d",
+              "on-primary-fixed": "#001c37",
+              "surface-variant": "#d5e3fc",
+              tertiary: "#2c3539",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#a0c9ff",
+              "outline-variant": "#c2c7d1",
+              "surface-bright": "#f8f9ff",
+              "secondary-fixed": "#6ffbbe",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#141d21",
+              "on-background": "#0d1c2e",
+              outline: "#727780",
+              "primary-fixed-dim": "#a0c9ff",
+              "surface-container-highest": "#d5e3fc",
+              "on-primary-fixed-variant": "#07497d",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              xl: "80px",
+              sm: "12px",
+              xs: "4px",
+              "margin-desktop": "auto",
+              base: "8px",
+              md: "24px",
+              lg: "48px",
+              "margin-mobile": "16px",
+              "max-width": "1280px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "body-sm": ["Inter"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-lg-mobile": ["Manrope"],
+              "display-lg": ["Manrope"],
+              "headline-lg": ["Manrope"],
+              "body-md": ["Inter"],
+              "headline-md": ["Manrope"],
+            },
+            fontSize: {
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "600" },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+            },
+            boxShadow: {
+              "medical-soft": "0 4px 12px 0 rgba(0, 53, 95, 0.08)",
+              "medical-overlay": "0 12px 24px 0 rgba(0, 53, 95, 0.12)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #f0f9ff; /* Tertiary Level 0 */
+      }
+    </style>
+  </head>
+  <body
+    class="font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col md:flex-row"
+  >
+    <!-- SideNavBar (Desktop) -->
+    <nav
+      class="hidden md:flex flex-col h-full left-0 w-64 border-r border-outline-variant bg-surface-container-lowest p-md gap-md fixed top-0 z-40"
+    >
+      <div class="flex items-center gap-sm mb-md">
+        <span
+          class="material-symbols-outlined text-primary text-3xl"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >medical_services</span
+        >
+        <div>
+          <h1 class="font-headline-md text-headline-md font-black text-primary">
+            MedBot AI
+          </h1>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">
+            Clinical Intelligence
+          </p>
+        </div>
+      </div>
+      <button
+        class="w-full bg-primary text-on-primary font-label-md text-label-md rounded-lg py-sm px-md flex items-center justify-center gap-sm mb-sm hover:opacity-90 transition-opacity min-h-[48px]"
+      >
+        <span class="material-symbols-outlined text-xl">add</span>
+        ปรึกษาครั้งใหม่
+      </button>
+      <div class="flex flex-col gap-xs flex-grow">
+        <a
+          class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="font-label-md text-label-md">แดชบอร์ด</span>
+        </a>
+        <a
+          class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined">smart_toy</span>
+          <span class="font-label-md text-label-md">ปรึกษา AI</span>
+        </a>
+        <a
+          class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg px-sm py-base translate-x-1 duration-200"
+          href="#"
+        >
+          <span
+            class="material-symbols-outlined"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >medication</span
+          >
+          <span class="font-label-md text-label-md font-bold">ร้านยา</span>
+        </a>
+        <a
+          class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all rounded-lg"
+          href="#"
+        >
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="font-label-md text-label-md">ประวัติการสั่งซื้อ</span>
+        </a>
+      </div>
+    </nav>
+    <!-- TopNavBar (Mobile) -->
+    <header
+      class="md:hidden flex justify-between items-center w-full px-margin-mobile py-sm bg-surface border-b border-outline-variant fixed top-0 z-40"
+    >
+      <h1
+        class="font-headline-md text-headline-md-mobile font-bold text-primary"
+      >
+        MedBot AI
+      </h1>
+      <div class="flex gap-sm text-primary">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="material-symbols-outlined">history</span>
+      </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main
+      class="flex-1 mt-16 md:mt-0 md:ml-64 p-margin-mobile md:p-gutter max-w-max-width mx-margin-desktop mb-24 md:mb-0"
+    >
+      <!-- Header & Search -->
+      <div class="mb-lg">
+        <h2
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-md"
+        >
+          แนะนำวิธีรักษาจาก AI สำหรับอาการของคุณ
+        </h2>
+        <div class="relative w-full max-w-2xl">
+          <span
+            class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant"
+            >search</span
+          >
+          <input
+            aria-label="Search treatments"
+            class="w-full bg-surface-container-lowest border border-outline rounded-lg py-sm pl-10 pr-sm font-body-md text-body-md text-on-surface focus:border-primary focus:border-2 focus:outline-none transition-all"
+            type="text"
+            value="ภูมิแพ้ / น้ำมูกไหล"
+          />
+          <span
+            class="material-symbols-outlined absolute right-sm top-1/2 transform -translate-y-1/2 text-primary cursor-pointer"
+            >filter_list</span
+          >
+        </div>
+      </div>
+      <!-- Bento Grid Layout for Recommendations -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <span class="font-label-sm text-label-sm">ปลอดภัยสำหรับคุณ</span>
+        <!-- Safe Card 1 -->
+        <div
+          class="bg-surface-container-lowest border border-[#E2E8F0] border-t-4 border-t-primary rounded-xl p-md shadow-medical-soft flex flex-col relative overflow-hidden group"
+        >
+          <div
+            class="absolute top-sm right-sm flex items-center gap-xs bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full"
+          >
+            <span
+              class="material-symbols-outlined text-sm"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >verified</span
+            >
+            
+          </div>
+          <div
+            class="h-32 bg-surface-container-low rounded-lg mb-sm flex items-center justify-center relative"
+          >
+            <img
+              alt="Medication bottle"
+              class="object-cover h-full w-full rounded-lg mix-blend-multiply opacity-80"
+              data-alt="A clean, minimalist product shot of a white generic medical bottle sitting on a pristine white surface. Soft, high-key studio lighting casts a subtle drop shadow to the right. The background is a stark, modern light grey. The overall aesthetic is clinical, professional, and trustworthy, perfectly aligned with a high-end medical application."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_kDnIuGCY33UmoBVYzhQUeAz6WjSZcO4S2ipvbCc3AxHh-CzYE4DnrQcvVxSDzAFStBLDEHHJyAnWbrx5yoFndo87ZBA3imE3FisUt0YevWUzUuWYDl_Pc_0lZQtRiNIaBY2AxzdIrF-RabHT-3k9atLGccHBTzmQjlcbioY1u7-WwsTRtEpYhUx59D1SijjHixquWKzfKf_QoGyBwvvzFA4HxJeVOzdZfko1f2rA4rwgMqwhFKE5drcGU09kDVnaWxei-kysZ5E"
+            />
+          </div>
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-xs">
+            ลอราทาดีน 10 มก.
+          </h3>
+          <p
+            class="font-body-sm text-body-sm text-on-surface-variant mb-sm flex-grow"
+          >
+            ยาแก้แพ้สูตรไม่ง่วง เพื่อการบรรเทาอาการจามและน้ำมูกไหลตลอด 24
+            ชั่วโมง
+          </p>
+          <div class="flex justify-between items-end mt-auto">
+            <div>
+              <div
+                class="flex items-center gap-xs text-secondary font-label-sm text-label-sm mb-1"
+              >
+                <span
+                  class="material-symbols-outlined text-sm"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                4.8 (120 รีวิว)
+              </div>
+              <span class="font-headline-md text-headline-md text-primary"
+                >$12.99</span
+              >
+            </div>
+            <button
+              class="bg-primary text-on-primary font-label-md text-label-md rounded-lg py-xs px-sm h-[48px] flex items-center gap-xs hover:bg-primary-container hover:text-on-primary-container transition-colors"
+            >
+              <span class="material-symbols-outlined">add_shopping_cart</span>
+              เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+        <!-- Safe Card 2 -->
+        <div
+          class="bg-surface-container-lowest border border-[#E2E8F0] border-t-4 border-t-primary rounded-xl p-md shadow-medical-soft flex flex-col relative overflow-hidden group"
+        >
+          <div
+            class="absolute top-sm right-sm flex items-center gap-xs bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full"
+          >
+            <span
+              class="material-symbols-outlined text-sm"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >verified</span
+            >
+            <span class="font-label-sm text-label-sm">ปลอดภัยสำหรับคุณ</span>
+          </div>
+          <div
+            class="h-32 bg-surface-container-low rounded-lg mb-sm flex items-center justify-center relative"
+          >
+            <img
+              alt="Nasal spray"
+              class="object-cover h-full w-full rounded-lg mix-blend-multiply opacity-80"
+              data-alt="A macro, well-lit photograph of a medical nasal spray bottle standing upright against a soft blue-tinted background. The lighting highlights the clinical cleanliness of the plastic material. The composition is minimal and focused entirely on the product, emphasizing precision and medical grade quality."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaBRV3abi5Gk0l_P7JGJ5Nwu-Xa_BQZmriJLJmkJ3740iU82cLi9jU5uzXZC0W2I8z3CcPyIlMhYI42QCWpPKoOfMkHJfMKEbPv-mfbLaUAS9wErDyRqQ0P3GCYpiCq85_ZbQ03jJwKXnNmwxVns7zXUc-i-UjaNOCNp-_q6WEOag4xzBkIAEEHu2b5QfpEZbuPG9rAhq-A-FnKHmll0s_8Dt3G9C3KhD9SwO6W07uRlxz2JMMGETq26wcm-Tk6pwtZpjzgn5brGk"
+            />
+          </div>
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-xs">
+            ยาพ่นจมูกฟลูติคาโซน
+          </h3>
+          <p
+            class="font-body-sm text-body-sm text-on-surface-variant mb-sm flex-grow"
+          >
+            สเปรย์พ่นจมูกกลุ่มกลูโคคอร์ติคอยด์
+            สำหรับอาการคัดจมูกรุนแรงและเยื่อบุจมูกอักเสบจากภูมิแพ้
+          </p>
+          <div class="flex justify-between items-end mt-auto">
+            <div>
+              <div
+                class="flex items-center gap-xs text-secondary font-label-sm text-label-sm mb-1"
+              >
+                <span
+                  class="material-symbols-outlined text-sm"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                4.9 (85 รีวิว)
+              </div>
+              <span class="font-headline-md text-headline-md text-primary"
+                >$18.50</span
+              >
+            </div>
+            <button
+              class="bg-primary text-on-primary font-label-md text-label-md rounded-lg py-xs px-sm h-[48px] flex items-center gap-xs hover:bg-primary-container hover:text-on-primary-container transition-colors"
+            >
+              <span class="material-symbols-outlined">add_shopping_cart</span>
+              เพิ่มลงตะกร้า
+            </button>
+          </div>
+        </div>
+        <!-- WARNING CARD (NSAID) -->
+        <div
+          class="bg-error-container border border-error rounded-xl p-md shadow-medical-soft flex flex-col relative overflow-hidden lg:col-span-1 md:col-span-2 ring-2 ring-error/30"
+        >
+          <div
+            class="absolute top-0 left-0 bg-error text-on-error px-sm py-1 rounded-br-lg flex items-center gap-xs z-10 px-md"
+          >
+            <span
+              class="material-symbols-outlined text-base"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >report</span
+            ><span class="font-label-md text-label-md font-bold tracking-wide"
+              >ตรวจพบข้อขัดแย้ง</span
+            >
+          </div>
+          <div
+            class="h-32 bg-surface-container-lowest rounded-lg mb-sm mt-md flex items-center justify-center relative opacity-50 grayscale"
+          >
+            <img
+              alt="NSAID Medication"
+              class="object-cover h-full w-full rounded-lg mix-blend-multiply"
+              data-alt="A scattered pile of white medical tablets on a clean, light surface. The image is purposefully desaturated slightly to indicate a disabled or warning state. The lighting is clinical and uniform. The focus is sharp on the central pills, blurring slightly towards the edges."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu6v5I49Bk6FW45zijLEQZmpLyTg5DcNQ2tcVeRqROfN5Y16ijErs4u66deUT8f7zw-ZkGmgR1CcbtsbAbkOlwz_kkJNHvY73iiiXVQg7ghBMFoxE1TheO9ZfUxJ4kziJ9pbL0fhwlV4G5z0o_XuWLwF6pB1FtetoVC6PIIyOd1zknohUC2y8nR_p20z_Wmcf8DpQogqFFa6QXBCJFc1-BH_gTCMcCKnvgldP1Ikntyau8ajx16wY-NVy66i0kJ_yFWUKwkDrYY9w"
+            />
+          </div>
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-xs">
+            ไอบูโพรเฟน 400 มก. (NSAID)
+          </h3>
+          <p
+            class="font-body-sm text-body-sm text-on-surface-variant mb-sm flex-grow"
+          >
+            ยาสามัญสำหรับบรรเทาอาการปวดเมื่อยทั่วไป
+          </p>
+          <div class="mt-sm p-sm bg-error/10 border border-error/20 rounded-lg">
+            <p
+              class="text-error font-bold flex items-start gap-xs text-body-sm"
+            >
+              <span
+                class="material-symbols-outlined text-sm mt-0.5"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >info</span
+              >การแจ้งเตือนจาก AI: ขัดกับข้อมูลสุขภาพของคุณ
+              (ภาวะไวต่ออาการโรคกระเพาะ) โปรดพิจารณาทางเลือกอื่นด้านบน
+            </p>
+          </div>
+          <p></p>
+          <div class="flex justify-between items-end mt-auto">
+            <div>
+              <span
+                class="font-headline-md text-headline-md text-on-surface-variant line-through opacity-50"
+                >$8.99</span
+              >
+            </div>
+            <div class="flex flex-col items-end gap-xs">
+              <button
+                class="bg-outline/20 text-on-surface/40 font-label-md text-label-md rounded-lg py-xs px-sm h-[48px] flex items-center gap-xs cursor-not-allowed border border-outline/10"
+                disabled=""
+              >
+                <span class="material-symbols-outlined">block</span
+                >จำกัดการซื้อ</button
+              ><span class="text-[10px] text-error font-medium"
+                >ต้องได้รับการยืนยันทางการแพทย์</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- BottomNavBar (Mobile) -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-base bg-surface shadow-lg border-t border-outline-variant rounded-t-xl"
+    >
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors scale-90 duration-100 p-2 rounded-lg"
+        href="#"
+      >
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-sm text-label-sm mt-1">Home</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors scale-90 duration-100 p-2 rounded-lg"
+        href="#"
+      >
+        <span class="material-symbols-outlined">chat_bubble</span>
+        <span class="font-label-sm text-label-sm mt-1">AI Chat</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-primary font-bold active:bg-surface-container-high transition-colors scale-90 duration-100 p-2 rounded-lg"
+        href="#"
+      >
+        <span
+          class="material-symbols-outlined"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >shopping_cart</span
+        >
+        <span class="font-label-sm text-label-sm mt-1">Shop</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors scale-90 duration-100 p-2 rounded-lg"
+        href="#"
+      >
+        <span class="material-symbols-outlined">history</span>
+        <span class="font-label-sm text-label-sm mt-1">Orders</span>
+      </a>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedBot AI - Personal Health Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#6cf8bb",
+                      "surface-container": "#e6eeff",
+                      "on-secondary-fixed": "#002113",
+                      "on-tertiary-container": "#b2bbc1",
+                      "secondary": "#006c49",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#bfc8ce",
+                      "on-surface": "#0d1c2e",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-high": "#dce9ff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#d2e4ff",
+                      "surface-tint": "#2d6197",
+                      "surface-container-low": "#eff4ff",
+                      "primary": "#00355f",
+                      "on-tertiary-fixed-variant": "#3f484d",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed": "#dbe4ea",
+                      "on-primary-container": "#8ebdf9",
+                      "tertiary-container": "#424b50",
+                      "surface-dim": "#ccdbf3",
+                      "inverse-surface": "#233144",
+                      "inverse-on-surface": "#eaf1ff",
+                      "background": "#f8f9ff",
+                      "on-surface-variant": "#42474f",
+                      "primary-container": "#0f4c81",
+                      "on-secondary-container": "#00714d",
+                      "on-primary-fixed": "#001c37",
+                      "surface-variant": "#d5e3fc",
+                      "tertiary": "#2c3539",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#a0c9ff",
+                      "outline-variant": "#c2c7d1",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#141d21",
+                      "on-background": "#0d1c2e",
+                      "outline": "#727780",
+                      "primary-fixed-dim": "#a0c9ff",
+                      "surface-container-highest": "#d5e3fc",
+                      "on-primary-fixed-variant": "#07497d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "margin-desktop": "auto",
+                      "base": "8px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "margin-mobile": "16px",
+                      "max-width": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Manrope"],
+                      "display-lg": ["Manrope"],
+                      "headline-lg": ["Manrope"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Manrope"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: #F0F9FF; }
+        .shadow-medical-soft { box-shadow: 0 4px 12px rgba(0, 53, 95, 0.08); }
+        .shadow-medical-heavy { box-shadow: 0 12px 24px rgba(0, 53, 95, 0.12); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill-icon { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased bg-tertiary-fixed min-h-screen flex">
+<!-- SideNavBar (Web Only) -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 w-64 bg-surface-container-lowest border-r border-outline-variant p-md gap-md z-40">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary font-bold">medical_services</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">MedBot AI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Clinical Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg px-sm py-base hover:bg-surface-container-high transition-all translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined fill-icon">dashboard</span>
+<span class="font-label-md text-label-md">แดชบอร์ด</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">ปรึกษา AI</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">medication</span>
+<span class="font-label-md text-label-md">ร้านยา</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant px-sm py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">ประวัติการสั่งซื้อ</span>
+</a>
+</nav>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md rounded-lg py-sm flex items-center justify-center gap-xs hover:bg-primary-container hover:text-on-primary-container transition-colors min-h-[48px]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            ปรึกษาครั้งใหม่
+        </button>
+</aside>
+<!-- TopNavBar (Mobile Only) -->
+<header class="lg:hidden fixed top-0 w-full bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile h-[64px] z-40">
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary">MedBot AI</h1>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-xs rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A close up portrait of an older woman with silver hair, looking directly at the camera with a gentle, confident expression. The lighting is soft and natural, emphasizing a modern clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLnw98gdJ3vdZ737WReUWiEQ8TEdNOsXosLo-R3O635kLXz3nIqe1VSg46WQabV6Y2vv_5ZaetPUGS2-TjvsysSAGOEeMtyZyPD_wkMpgFnZaae4nuuNRT26W2jDPLypuOzZ1SciVk8Xl5gfISrETgkiF_JzGAUZgA0pZ8cPyunqBnOKHd33VdCDPGGzqaS00FykEcQ3_Q4kJzWcvMJAne_318kiADK3_8ZRQT_E2PhZk5cP-gQBsLh9YPU-cMmy132MxypN9ZLYo"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 pt-[80px] lg:pt-lg px-margin-mobile lg:px-lg pb-xl max-w-max-width mx-auto w-full">
+<!-- Welcome Banner -->
+<header class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-xs">สวัสดีตอนเช้า คุณเอเลนอร์</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">นี่คือภาพรวมสุขภาพของคุณในวันนี้</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Profile Card (Left Column) -->
+<section class="md:col-span-4 lg:col-span-3 flex flex-col gap-md">
+<div class="bg-surface rounded-xl border-t-4 border-primary border-x border-b border-x-surface-container-low border-b-surface-container-low p-md shadow-medical-soft relative">
+<div class="flex items-center gap-md mb-md">
+<img alt="Eleanor Profile" class="w-16 h-16 rounded-full border-2 border-surface-container-high object-cover" data-alt="A portrait of a 65 year old woman with a kind smile, set against a bright, airy background typical of a modern health clinic. The color palette is composed of soft blues, crisp whites, and gentle greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfbxvb_Ix1P9WsskEKqV3F6wITu3Gp6MIzf3Zt_amZOq-tGnX8F1rJDlUwddS7_KdzGMsD0BISnSNtMmdvnfIibGSK5U0ZgVxCkVRxzpgTP12eKcZOYkdh52jW0695-c2lQfxxd-iA4vMkyv8r6zhde3uakeXnaBboV5Cr-VucGNZ4HlgOCBOsHsgYkZTpbto8P9al7MF2yxXTiaZEzo2r2Zx0uBzjQ2zntdGgDM_Cs6sh3YQIVdif_xEWrKpRwr-yv56skTa6iGw"/>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Eleanor R.</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">รหัสผู้ป่วย: #88492</p>
+</div>
+</div>
+<div class="space-y-sm mb-md border-t border-surface-container-high pt-md">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">อายุ</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">68</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">เพศ</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">หญิง</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">กรุ๊ปเลือด</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">A+</span>
+</div>
+</div>
+<div class="border-t border-surface-container-high pt-md">
+<h4 class="font-label-md text-label-md text-primary mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">monitor_heart</span>
+                            โรคประจำตัว
+                        </h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-sm py-xs bg-surface-container-low text-on-surface border border-surface-variant rounded-full font-label-sm text-label-sm">ปวดข้อ</span>
+<span class="px-sm py-xs bg-surface-container-low text-on-surface border border-surface-variant rounded-full font-label-sm text-label-sm">กระดูกพรุนระยะเริ่มต้น</span>
+</div>
+</div>
+<span class="absolute bottom-sm right-sm font-label-sm text-label-sm text-on-surface-variant">อัปเดต: วันนี้</span>
+</div>
+</section>
+<!-- Dashboard Content (Right Column) -->
+<section class="md:col-span-8 lg:col-span-9 flex flex-col gap-md">
+<!-- Delivery Status Bento Box -->
+<div class="bg-surface rounded-xl border border-surface-container-high p-md shadow-medical-soft">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">local_shipping</span>
+                                รายการที่กำลังจัดส่ง
+                            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">คำสั่งซื้อ #ORD-2023-89</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-sm text-label-sm font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            จัดส่งแล้ว
+                        </span>
+</div>
+<div class="relative pt-md pb-sm">
+<!-- Progress Track -->
+<div class="absolute top-1/2 left-0 w-full h-[4px] bg-surface-container-high rounded-full -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 w-[66%] h-[4px] bg-secondary rounded-full -translate-y-1/2 z-0"></div>
+<!-- Track Nodes -->
+<div class="relative z-10 flex justify-between items-center w-full px-xs">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-4 h-4 rounded-full bg-secondary ring-4 ring-surface"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant absolute -bottom-6">สั่งซื้อแล้ว</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-4 h-4 rounded-full bg-secondary ring-4 ring-surface"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant absolute -bottom-6">ดำเนินการแล้ว</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-5 h-5 rounded-full bg-primary ring-4 ring-primary-fixed animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-primary font-bold absolute -bottom-6 whitespace-nowrap">อยู่ระหว่างจัดส่ง</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-surface"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant absolute -bottom-6">ส่งมอบสำเร็จ</span>
+</div>
+</div>
+</div>
+<div class="mt-xl border-t border-surface-container-high pt-sm flex justify-between items-center">
+<p class="font-body-sm text-body-sm text-on-surface">คาดว่าจะได้รับสินค้า: <strong class="text-primary">พรุ่งนี้ ภายใน 20:00 น.</strong></p>
+<button class="font-label-md text-label-md text-primary hover:underline">ติดตามพัสดุ</button>
+</div>
+</div>
+<!-- Order History -->
+<div class="bg-surface rounded-xl border border-surface-container-high overflow-hidden shadow-medical-soft">
+<div class="p-md border-b border-surface-container-high bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">receipt_long</span>
+                            คำสั่งซื้อล่าสุด
+                        </h3>
+<button class="font-label-md text-label-md text-primary hover:underline">ดูทั้งหมด</button>
+</div>
+<div class="flex flex-col">
+<!-- Order Item 1 -->
+<div class="flex items-center justify-between p-md border-b border-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">แคลเซียมและวิตามินดีเสริม</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oct 12, 2023 • Order #ORD-2023-89</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">$45.00</p>
+<span class="font-label-sm text-label-sm text-secondary">อยู่ระหว่างจัดส่ง</span>
+</div>
+</div>
+<!-- Order Item 2 -->
+<div class="flex items-center justify-between p-md border-b border-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">healing</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">ครีมทาบรรเทาอาการปวดข้อ</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sep 28, 2023 • Order #ORD-2023-64</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">$28.50</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ส่งมอบสำเร็จ</span>
+</div>
+</div>
+<!-- Order Item 3 -->
+<div class="flex items-center justify-between p-md hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">medical_information</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">บริการตรวจสอบโปรไฟล์สุขภาพด้วย AI</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aug 15, 2023 • Service Fee</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">$0.00 (ครอบคลุมโดยสวัสดิการ)</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">เสร็จสมบูรณ์</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-surface shadow-lg border-t border-outline-variant flex justify-around items-center px-margin-mobile py-base pb-[env(safe-area-inset-bottom,8px)]">
+<a class="flex flex-col items-center justify-center text-primary font-bold active:bg-surface-container-high transition-colors scale-90 duration-100 p-sm rounded-lg" href="#">
+<span class="material-symbols-outlined fill-icon">home</span>
+<span class="font-label-sm text-label-sm mt-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors p-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-sm text-label-sm mt-xs">AI Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors p-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm mt-xs">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-high transition-colors p-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm mt-xs">Orders</span>
+</a>
+</nav>
+</body></html>

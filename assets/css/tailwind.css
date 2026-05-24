@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'LINE Seed Sans TH';
+  src: url('/LINE_Seed_Sans_TH/LINE_Seed_Sans_TH_V1.003/Web/WOFF2/LINESeedSansTH_W_Th.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed Sans TH';
+  src: url('/LINE_Seed_Sans_TH/LINE_Seed_Sans_TH_V1.003/Web/WOFF2/LINESeedSansTH_W_Rg.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed Sans TH';
+  src: url('/LINE_Seed_Sans_TH/LINE_Seed_Sans_TH_V1.003/Web/WOFF2/LINESeedSansTH_W_Bd.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed Sans TH';
+  src: url('/LINE_Seed_Sans_TH/LINE_Seed_Sans_TH_V1.003/Web/WOFF2/LINESeedSansTH_W_XBd.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed Sans TH';
+  src: url('/LINE_Seed_Sans_TH/LINE_Seed_Sans_TH_V1.003/Web/WOFF2/LINESeedSansTH_W_He.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body-md antialiased;
+    font-family: 'LINE Seed Sans TH', sans-serif;
+  }
+}
+
+.shadow-medical { box-shadow: 0 4px 12px rgba(0, 53, 95, 0.08); }
+.shadow-medical-hover { box-shadow: 0 12px 24px rgba(0, 53, 95, 0.12); }
+.shadow-medical-soft { box-shadow: 0 4px 12px rgba(0, 53, 95, 0.08); }
+.shadow-medical-heavy { box-shadow: 0 12px 24px rgba(0, 53, 95, 0.12); }
+.medical-shadow { box-shadow: 0 4px 12px rgba(0, 53, 95, 0.08); }
+.medical-shadow-hover:hover { box-shadow: 0 12px 24px rgba(0, 53, 95, 0.12); }
+
+.material-symbols-outlined { 
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+}
+.material-symbols-outlined.fill-icon, .filled-icon { 
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+}
+
+.timeline-line {
+  width: 4px;
+  background-color: #e6eeff;
+  position: absolute;
+  left: 14px;
+  top: 24px;
+  bottom: -24px;
+  z-index: 0;
+}
+.timeline-line-active {
+  background-color: #00355f;
+  height: 100%;
+}
